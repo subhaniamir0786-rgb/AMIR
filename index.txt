@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(10, 15, 35, 0.82), rgba(10, 15, 35, 0.88)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1400&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Background Elements */
+    .bg-heart {
+      position: absolute;
+      color: rgba(127, 140, 255, 0.15);
+      font-size: 24px;
+      animation: floatUp 7s infinite linear;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.5) rotate(0deg); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.3) rotate(360deg); opacity: 0; }
+    }
+
+    /* Beautiful Premium Card Layout */
+    .card {
+      background: rgba(18, 22, 40, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(127, 140, 255, 0.35);
+      padding: 40px 30px;
+      border-radius: 30px;
+      text-align: center;
+      width: 360px;
+      max-width: 90%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(91, 108, 255, 0.25);
+      position: relative;
+      z-index: 2;
+      animation: fadeInCard 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeInCard {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(91, 108, 255, 0.6);
+      margin-bottom: 25px;
+      box-shadow: 0 0 25px rgba(91, 108, 255, 0.4);
+      transition: transform 0.5s ease;
+    }
+    
+    .card:hover img {
+      transform: scale(1.04);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: #dfe6ff;
+      font-size: 44px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(127,140,255,0.6), 0 0 20px rgba(91,108,255,0.4); }
+      to { text-shadow: 0 0 20px rgba(127,140,255,0.9), 0 0 35px rgba(91,108,255,0.7); }
+    }
+
+    p {
+      color: #b0bcff;
+      font-size: 15px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* Choice Interaction System */
+    .btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      min-height: 60px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #5b6cff, #7f8cff);
+      color: white;
+      box-shadow: 0 4px 15px rgba(91, 108, 255, 0.4);
+    }
+
+    .yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(91, 108, 255, 0.6);
+    }
+
+    .no {
+      background: rgba(255, 255, 255, 0.08);
+      color: #dfe6ff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+
+    .shake { animation: shake 0.4s ease-in-out; }
+
+    .final-msg {
+      margin-top: 5px;
+      font-size: 22px;
+      color: #4ade80;
+      font-weight: 600;
+      text-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+      display: none;
+      animation: fadeInCard 0.4s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Decorative Elements -->
+  <div id="heartsContainer"></div>
+
+  <div class="card" id="mainCard">
+    <!-- Profile Picture -->
+    <img src="https://i.imgur.com/2DhmtJ4.jpg" alt="friend pic" />
+
+    <h1>SORRY 😔</h1>
+
+    <p>
+      Sach bolu to uss time maine itna nahi socha tha... <br>
+      But jab se tu naraz hui hai na, sab ajeeb lag raha hai 💔<br><br>
+      Mujhe pata hai galti meri thi... <br>
+      Bas ek chance aur de de 🥺
+    </p>
+
+    <!-- Choice Actions -->
+    <div class="btns" id="actionBtns">
+      <button class="yes" id="yesBtn" onclick="accepted()">Yes 💖</button>
+      <button class="no" id="noBtn">No 😒</button>
+    </div>
+
+    <!-- Final Message -->
+    <div class="final-msg" id="finalMsg"></div>
+  </div>
+
+  <script>
+    // Create floating decorative background elements
+    const container = document.getElementById('heartsContainer');
+    const heartSymbols = ['💖', '✨', '🥺', '💙', '🌸'];
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'bg-heart';
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = Math.random() * 6 + 's';
+      heart.style.fontSize = Math.random() * 12 + 16 + 'px';
+      container.appendChild(heart);
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const mainCard = document.getElementById('mainCard');
+
+    // Handles the 'No' Button logic loop
+    noBtn.addEventListener('click', () => {
+      const messages = [
+        'Sach me no? 😭',
+        'Ek aur chance de do 🥺',
+        'Please maan jao 💖',
+        'Itna bhi gussa mat ho 😔',
+        'Ab yes hi daba do 😭✨'
+      ];
+
+      // Structural shake animation
+      mainCard.classList.add('shake');
+      setTimeout(() => mainCard.classList.remove('shake'), 400);
+
+      const randomText = messages[Math.floor(Math.random() * messages.length)];
+      noBtn.innerText = randomText;
+
+      // Smart shrinking logic for NO button
+      const currentNoSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+      if (currentNoSize > 9) {
+        noBtn.style.fontSize = (currentNoSize - 1) + 'px';
+        noBtn.style.padding = '8px 16px';
+        const currentOpacity = parseFloat(window.getComputedStyle(noBtn).opacity || 1);
+        noBtn.style.opacity = (currentOpacity - 0.18);
+      } else {
+        noBtn.style.display = 'none'; // Over-rejected, block element completely
+      }
+
+      // Smart maximizing logic for YES button
+      const currentYesSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      const newSize = currentYesSize + 3;
+      yesBtn.style.fontSize = newSize + 'px';
+      yesBtn.style.padding = `${12 + (newSize*0.2)}px ${28 + (newSize*0.4)}px`;
+      yesBtn.style.boxShadow = `0 0 ${newSize}px rgba(91,108,255,0.85)`;
+    });
+
+    // Outputs success response when accepted
+    function accepted() {
+      document.getElementById('finalMsg').innerHTML = 'Yayyy 💖 Thank Youuu 😭✨';
+      document.getElementById('finalMsg').style.display = 'block';
+      document.getElementById('actionBtns').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
